@@ -13,7 +13,7 @@ films:
     title: A many-looped butterfly near 7π/4
     file: many-looped-butterfly
     description: At 0:32 the pen reaches the crossing. Its signed turn is 1396.52°, which leaves 316.52° after three full turns. The pen points 46.52° above horizontal, just 1.52° past the dashed target ray.
-    calculation: This additional example was computed by solving the stationary quarter-arc equation. Two independent numerical methods give the same reduced turn to six decimal places. With length penalty λ = 1 its energy is about 126.86. An exactly closing cubic in the same turning window has energy about 38.35, so the butterfly illustrates how close a stationary curve can come to the target phase while another curve in the window has lower energy.
+    calculation: Two independent numerical solutions of the stationary quarter-arc equation give the butterfly a total signed turn of 7.758437π over its first quarter. An arc with a cubic tangent angle closes exactly in height at a turn of 7.757818π. Both turns lie in the interval (7.75π, 7.76π). With length penalty λ = 1, the full butterfly has energy about 126.86 and the closed curve built from the cubic has energy about 38.35. Thus the butterfly is a numerical critical point whose energy exceeds the minimum over this interval.
   - id: lemniscate-5
     title: A lemniscate near 3π/4 · case 5
     file: case-05
@@ -42,7 +42,7 @@ films:
 
 The pen starts pointing up. Follow its arrow to the central crossing, where we measure the signed change in tangent direction along the first quarter. A full revolution adds 360° to that turn and leaves the final direction unchanged. Each film then completes the closed curve by symmetry.
 
-The high-turn existence theorem centres the lemniscate windows at 3π/4 (135°) and the butterfly windows at 7π/4 (315°), modulo 2π. The gallery also groups examples by their drawn shape. In particular, the lemniscates in cases 3 and 7 have endpoint turns close to 315° modulo 360°.
+For each sufficiently large integer n, the existence theorem gives critical curves whose first-quarter turns lie in small intervals centred at 2πn + 3π/4 for lemniscates and 2πn + 7π/4 for butterflies. These centres correspond to 135° and 315° modulo 360°. The gallery also groups examples by their drawn shape. In particular, the lemniscates in cases 3 and 7 have endpoint turns close to 315° modulo 360°.
 
 **AI disclosure.** I wrote this page and the code for its animations together with ChatGPT-6.2 Astra.
 
