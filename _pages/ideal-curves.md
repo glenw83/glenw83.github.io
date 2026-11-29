@@ -9,6 +9,15 @@ _styles: |
   .ideal-curve-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
   .ideal-curve-film .ideal-curve-file { margin: .5rem 0 0; }
 films:
+  - id: many-looped-butterfly
+    title: A many-looped butterfly near 7π/4
+    file: many-looped-butterfly
+    description: At 0:32 the pen reaches the crossing. Its signed turn is 1396.52°, which leaves 316.52° after three full turns. The pen points 46.52° above horizontal, just 1.52° past the dashed target ray.
+    calculation: This additional example was computed by solving the stationary quarter-arc equation. Two independent numerical methods give the same reduced turn to six decimal places. With length penalty λ = 1 its energy is about 126.86. An exactly closing cubic in the same turning window has energy about 38.35, so the butterfly illustrates how close a stationary curve can come to the target phase while another curve in the window has lower energy.
+  - id: lemniscate-5
+    title: A lemniscate near 3π/4 · case 5
+    file: case-05
+    description: At 0:20 the pen arrives pointing down-left. Its turn is 495.83°, or 135.83° after removing a full revolution. The dashed ray shows the target of 135°.
   - id: butterfly-2
     title: The four-winged butterfly · case 2
     file: case-02
@@ -17,6 +26,10 @@ films:
     title: The butterfly with inner loops · case 4
     file: case-04
     description: The first quarter carries the tangent through 431.74°. Watch it pass a full revolution and enter the crossing pointing left, 18.26° above horizontal.
+  - id: butterfly-6
+    title: A butterfly passing 315° mid-stroke · case 6
+    file: case-06
+    description: At 0:10 the turn reaches 315° while the pen is still winding below the axis. At 0:24 it reaches the crossing with a turn of 610.55°, or 250.55° modulo 360°.
   - id: lemniscate-3
     title: Lemniscate · case 3
     file: case-03
@@ -27,7 +40,9 @@ films:
     description: A tighter curl adds a winding before the pen sweeps into the crossing. The tangent turns through 675.72° and arrives pointing 45.72° above the rightward horizontal.
 ---
 
-The arrow follows the pen and shows which way the tangent points. The turn counter starts at zero with the pen pointing upwards. Each film traces the first quarter of a numerical curve, then completes the other three quarters by symmetry.
+The pen starts pointing up. Follow its arrow to the central crossing, where we measure the signed change in tangent direction along the first quarter. A full revolution adds 360° to that turn and leaves the final direction unchanged. Each film then completes the closed curve by symmetry.
+
+The high-turn existence theorem centres the lemniscate windows at 3π/4 (135°) and the butterfly windows at 7π/4 (315°), modulo 2π. The gallery also groups examples by their drawn shape. In particular, the lemniscates in cases 3 and 7 have endpoint turns close to 315° modulo 360°.
 
 {% for film in page.films %}
 {% assign media = '/assets/video/ideal-curves/' | append: film.file | relative_url %}
@@ -38,6 +53,7 @@ The arrow follows the pen and shows which way the tangent points. The turn count
     <source src="{{ media }}.mp4" type="video/mp4">
   </video>
   <p class="ideal-curve-file"><a href="{{ media }}.mp4" aria-label="Open {{ film.title }} as an MP4">Open the MP4</a></p>
+  {% if film.calculation %}<details><summary>How this example was checked</summary><p>{{ film.calculation }}</p></details>{% endif %}
 </section>
 {% endfor %}
 
