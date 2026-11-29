@@ -44,6 +44,8 @@ The pen starts pointing up. Follow its arrow to the central crossing, where we m
 
 The high-turn existence theorem centres the lemniscate windows at 3π/4 (135°) and the butterfly windows at 7π/4 (315°), modulo 2π. The gallery also groups examples by their drawn shape. In particular, the lemniscates in cases 3 and 7 have endpoint turns close to 315° modulo 360°.
 
+**AI disclosure.** I wrote this page and the code for its animations together with ChatGPT-6.2 Astra.
+
 {% for film in page.films %}
 {% assign media = '/assets/video/ideal-curves/' | append: film.file | relative_url %}
 <section class="ideal-curve-film" id="{{ film.id }}" aria-labelledby="{{ film.id }}-title">
