@@ -1,0 +1,14 @@
+---
+---
+{{ reference }}
+{% if entry.note %}<small class="d-block">{{ entry.note | escape }}.</small>{% endif %}
+{% if entry.doi or entry.arxiv or entry.url or entry.supp %}
+  <small class="d-block">
+    {% if entry.doi %}<a class="mr-2" href="https://doi.org/{{ entry.doi | escape }}">DOI</a>{% endif %}
+    {% if entry.arxiv %}<a class="mr-2" href="https://arxiv.org/abs/{{ entry.arxiv | escape }}">arXiv</a>{% endif %}
+    {% if entry.url and entry.doi == nil %}
+      {% unless entry.url contains 'arxiv.org' %}<a class="mr-2" href="{{ entry.url | escape }}">{{ entry.linklabel | default: "Source" | escape }}</a>{% endunless %}
+    {% endif %}
+    {% if entry.supp %}<a href="{{ entry.supp | escape }}">Supplement</a>{% endif %}
+  </small>
+{% endif %}

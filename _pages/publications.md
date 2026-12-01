@@ -2,7 +2,7 @@
 layout: page
 permalink: /publications/
 title: publications
-description: Journal articles, accepted papers, preprints, conference papers, and edited volumes, with recent and forthcoming work first.
+description: Journal articles, preprints, conference contributions, books and doctoral work, listed by citation year.
 nav: true
 nav_order: 2
 profile:
@@ -12,7 +12,7 @@ profile:
   more_info:
 ---
 
-_Last updated: 19 November 2026._
+_Last updated: 1 December 2026._
 
 <!-- _pages/publications.md -->
 
@@ -22,6 +22,6 @@ _Last updated: 19 November 2026._
 
 <div class="publications">
 
-{% bibliography %}
+{% bibliography --template publication_record %}
 
 </div>
