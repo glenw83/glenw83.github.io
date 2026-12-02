@@ -8,6 +8,7 @@ on:
     paths:
       - "**.pdf"
       - "**.zip"
+      - "**.mp4"
       - "assets/**"
       - "**.bib"
       - "**.html"
@@ -37,6 +38,7 @@ on:
     paths:
       - "**.pdf"
       - "**.zip"
+      - "**.mp4"
       - "assets/**"
       - "**.bib"
       - "**.html"

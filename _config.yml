@@ -274,6 +274,27 @@ plugins:
 
 # Sitemap settings
 defaults:
+  # Unlisted presentation downloads: reachable by URL, absent from the sitemap.
+  - scope:
+      path: "v5.pdf"
+    values:
+      sitemap: false
+  - scope:
+      path: "v5.zip"
+    values:
+      sitemap: false
+  - scope:
+      path: "neck.mp4"
+    values:
+      sitemap: false
+  - scope:
+      path: "torus.mp4"
+    values:
+      sitemap: false
+  - scope:
+      path: "dumbbell.mp4"
+    values:
+      sitemap: false
   - scope:
       path: "assets"
     values:

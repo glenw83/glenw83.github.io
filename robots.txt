@@ -2,6 +2,10 @@
 permalink: /robots.txt
 ---
 User-agent: *
-Disallow:
+Disallow: /v5.pdf
+Disallow: /v5.zip
+Disallow: /neck.mp4
+Disallow: /torus.mp4
+Disallow: /dumbbell.mp4
 
 Sitemap: {{ site.baseurl | prepend: site.url }}/sitemap.xml
