@@ -1,81 +1,117 @@
 ---
 layout: page
 permalink: /ideal-curves/
-title: Ideal butterflies, lemniscates and circular waves
-description: Animations for my AustMS talk on the length-penalised ideal energy, from joint work with Shinya Okabe.
+title: Ideal lemniscates, butterflies and circular waves
+description: Animations of stationary curves for the length-penalised ideal energy, accompanying my AustMS talk on joint work with Shinya Okabe.
 nav: false
 _styles: |
-  .ideal-curve-film { scroll-margin-top: 6rem; margin: 2rem 0 3rem; }
-  #circular-waves { scroll-margin-top: 6rem; }
-  .ideal-curve-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+  .ideal-curve-group, .ideal-curve-film, .ideal-curve-group > span[id] { scroll-margin-top: 6rem; }
+  .ideal-curve-group { margin-top: 2rem; }
+  .ideal-curve-film { margin: 1rem 0 2.5rem; }
+  .ideal-curve-film video { display: block; width: 100%; height: auto; }
   .ideal-curve-film .ideal-curve-file { margin: .5rem 0 0; }
-films:
-  - id: many-looped-butterfly
-    title: A many-looped butterfly near 7π/4
-    file: many-looped-butterfly
-    description: At 0:32 the moving point reaches the crossing. The tangent vector has turned through 1396.52°, or 316.52° after subtracting three full turns. It points 46.52° above the rightward horizontal, just 1.52° beyond the dashed target ray.
-    calculation: Two independent numerical solutions of the stationary quarter-arc equation give the butterfly a total signed turn of 7.758437π over its first quarter. An arc with a cubic tangent angle closes exactly in height at a turn of 7.757818π. Both turns lie in the interval (7.75π, 7.76π). With length penalty λ = 1, the full butterfly has energy about 126.86 and the closed curve built from the cubic has energy about 38.35. Thus the butterfly is a numerical critical point whose energy exceeds the minimum over this interval.
-  - id: lemniscate-5
-    title: A lemniscate near 3π/4 · case 5
-    file: case-05
-    description: At 0:20 the moving point reaches the crossing with the tangent vector pointing down and to the left. Its signed turn is 495.83°, or 135.83° modulo 360°. The dashed ray marks the direction corresponding to a turn of 135° from the initial upward tangent vector.
-  - id: butterfly-2
-    title: The four-winged butterfly · case 2
-    file: case-02
-    description: The tangent vector turns through 259.69° along the first quarter. At the crossing it points 10.31° below the rightward horizontal.
-  - id: butterfly-4
-    title: The butterfly with inner loops · case 4
-    file: case-04
-    description: The tangent vector completes a full revolution before the moving point reaches the crossing. Its total turn there is 431.74°, and it points 18.26° above the leftward horizontal.
-  - id: butterfly-6
-    title: The tangent vector turns through 315° before the crossing · butterfly case 6
-    file: case-06
-    description: At 0:10 the tangent vector has turned through 315° and the moving point is still below the axis. At 0:24 the point reaches the crossing. The signed turn there is 610.55°, or 250.55° modulo 360°.
-  - id: lemniscate-3
-    title: Lemniscate · case 3
-    file: case-03
-    description: The moving point approaches the crossing from the lower left. The tangent vector has turned through 316.05° and points 46.05° above the rightward horizontal at the crossing.
-  - id: lemniscate-7
-    title: Lemniscate · case 7
-    file: case-07
-    description: An inner loop contributes an extra winding along the first quarter. At the crossing the tangent vector has turned through 675.72° and points 45.72° above the rightward horizontal.
-wave_films:
-  - id: circular-wave-7
-    title: Seven turns in one cell · N = 3
-    file: circular-wave-7
-    description: At 0:17 the moving point reaches the reflection seam. The tangent vector has made three and a half turns. At 0:31 it completes its seventh turn at the end of the cell. The amber arc shows the start of the next cell.
-  - id: circular-wave-31
-    title: Thirty-one turns in one cell · N = 15
-    file: circular-wave-31
-    description: At 0:33 the tangent vector has made fifteen and a half turns. It makes another fifteen and a half along the reflected arc. At 1:02 compare the two endpoints of the cell. The amber arc begins at the translated endpoint.
+groups:
+  - id: four-families
+    title: Four families side by side
+    description: The top row shows the two lemniscate families. The bottom row shows the even and odd butterfly families, labelled by the number n of times the open quarter meets the vertical axis. Each dot travels the same fraction of its own quarter-arc, so all four reach the central crossing together.
+    films:
+      - file: four-families
+        width: 1040
+        height: 780
+  - id: lemniscates
+    title: The two lemniscate families
+    description: >-
+      Minimising the energy in two sequences of turning windows gives two families of ideal lemniscates.
+      As the number of full turns increases, the remaining turn approaches 135° (3π/4) in one family and 315° (7π/4) in the other.
+      The limiting directions differ by a half-turn. In both families the tangent lines at the central crossing approach a right angle.
+    films:
+      - id: lemniscate-5
+        title: The 135° family · case 5
+        file: case-05
+        description: At 0:20 the tangent points down and to the left at the crossing. Its signed turn is 495.83°, leaving 135.83° after one full revolution.
+      - id: lemniscate-3
+        title: The 315° family · case 3
+        file: case-03
+        description: The moving point approaches the crossing from the lower left. The tangent has turned through 316.05° and points 46.05° above the rightward horizontal.
+      - id: lemniscate-7
+        title: The 315° family with an extra turn · case 7
+        file: case-07
+        description: An inner loop contributes an extra winding along the first quarter. The tangent turns through 675.72°, leaving 315.72° after one full revolution.
+  - id: butterflies
+    title: The two butterfly families
+    description: >-
+      Look at the upper pair of wings. The tips touch the same horizontal line on opposite sides of the vertical axis,
+      and the arcs cross on that axis below the tips. Reflection gives the lower pair.
+      The two families can be distinguished by counting how many times the open quarter meets the vertical axis,
+      before it reaches the central crossing. With an odd count the curvature magnitude has a strict local minimum at the outer starting point.
+      With an even count it has a strict local maximum there.
+    films:
+      - id: butterfly-2
+        title: Odd family · case 2
+        file: case-02
+        description: The quarter crosses the vertical axis once before reaching the origin. The tangent turns through 259.69°. The full butterfly has seven transverse double points, three above the horizontal axis, three below and one at the origin.
+      - id: butterfly-4
+        title: Even family · case 4
+        file: case-04
+        description: The quarter meets the vertical axis twice before the origin. The tangent makes a full revolution and reaches the central crossing after a total turn of 431.74°.
+      - id: butterfly-6
+        title: Odd family with inner loops · case 6
+        file: case-06
+        revision: four-families
+        width: 960
+        height: 540
+        description: The quarter meets the vertical axis three times before the origin. At 0:08 the film pauses when the tangent has turned through 315°. The moving point is still below the horizontal axis. It reaches the central crossing at 0:21 with a total turn of 610.55°.
+  - id: many-looped-stationary-curve
+    previous_id: many-looped-butterfly
+    title: A many-looped stationary curve
+    description: >-
+      This numerical solution has a quarter-turn of 1396.52°, or 316.52° after three full turns.
+      Watch the tangent reverse its direction of rotation as the dot follows the quarter. The signed curvature changes sign within this arc.
+      A butterfly has curvature of one sign along its open quarter.
+    films:
+      - file: many-looped-butterfly
+        revision: four-families
+        width: 960
+        height: 540
+        calculation: Two independent numerical solutions give a signed turn of 7.758437π. A quarter-arc with a cubic tangent angle closes in height at 7.757818π. Both turns lie in the interval (7.75π, 7.76π). With length penalty λ = 1, the closed stationary curve has energy about 126.86. The cubic competitor has energy about 38.35, so the stationary curve cannot minimise the energy in this window.
+  - id: circular-waves
+    title: Circular waves
+    description: Each film counts the revolutions of the unit tangent vector along one reflected shooting cell, the computed arc followed by its reflection. A cell can contain shorter repeats. The tangent vectors at the two endpoints agree. The arrow marked T shows the nonzero displacement between the endpoints. Translating the cell by T gives the next cell of the wave.
+    films:
+      - id: circular-wave-7
+        title: Seven turns in one cell · N = 3
+        file: circular-wave-7
+        description: At 0:17 the moving point reaches the reflection seam. The tangent vector has made three and a half turns. At 0:31 it completes its seventh turn at the end of the cell. The amber arc shows the start of the next cell.
+      - id: circular-wave-31
+        title: Thirty-one turns in one cell · N = 15
+        file: circular-wave-31
+        description: At 0:33 the moving point reaches the reflection seam. The tangent vector has made fifteen and a half turns. It makes another fifteen and a half along the reflected arc. At 1:02 compare the two endpoints of the cell. The amber arc begins at the translated endpoint.
 ---
 
-In each film, an arrow shows the unit tangent vector at the moving point on the curve. If γ(s) is the position at arclength s, this vector is γ′(s). For the butterflies and lemniscates it initially points upwards. At the first visit to the central crossing, we read the signed angle through which the vector has turned along the first quarter of the curve. Each full anticlockwise revolution contributes 360°. The remaining three quarters follow by symmetry.
+Follow the tangent arrow from the outer symmetry point to the central crossing. It starts pointing upwards. The **quarter-turn** is the signed angle through which it rotates on that journey, counting each complete anticlockwise revolution as 360°. The other three quarters of the closed curve follow by symmetry.
 
-For each sufficiently large integer n, the existence theorem gives critical curves whose first-quarter turns lie in small intervals centred at 2πn + 3π/4 for lemniscates and 2πn + 7π/4 for butterflies. These centres correspond to 135° and 315° modulo 360°. The gallery also groups examples by their shape. In particular, the lemniscates in cases 3 and 7 have endpoint turns close to 315° modulo 360°.
-
-**AI disclosure.** I wrote this page and the code for its animations together with ChatGPT-6.2 Astra.
-
-{% assign galleries = 'films,wave_films' | split: ',' %}
-{% assign revision = '?v=tangent-vector' %}
-{% for gallery in galleries %}
-{% assign heading = 'h2' %}
-{% if gallery == 'wave_films' %}
-<p>The butterfly and lemniscate case numbers refer to the numerical gallery in <a href="https://arxiv.org/abs/2608.22396">our paper on stationary curves for the length-penalised ideal energy</a>.</p>
-<h2 id="circular-waves">Circular waves</h2>
-<p>Each film counts the revolutions of the unit tangent vector along one reflected shooting cell, the computed arc followed by its reflection. A cell can contain shorter repeats. The tangent vectors at the two endpoints agree. The arrow marked <i>T</i> shows the nonzero displacement between the endpoints. Translating the cell by <i>T</i> gives the next cell of the wave.</p>
-{% assign heading = 'h3' %}
-{% endif %}
-{% for film in page[gallery] %}
-{% assign media = '/assets/video/ideal-curves/' | append: film.file | relative_url %}
-<section class="ideal-curve-film" id="{{ film.id }}" aria-labelledby="{{ film.id }}-title">
-  <{{ heading }} id="{{ film.id }}-title">{{ film.title }}</{{ heading }}>
-  <p>{{ film.description }}</p>
-  <video controls playsinline preload="none" width="1280" height="720" poster="{{ media }}.png{{ revision }}" aria-label="{{ film.title }}, animated curve">
-    <source src="{{ media }}.mp4{{ revision }}" type="video/mp4">
-  </video>
-  <p class="ideal-curve-file"><a href="{{ media }}.mp4{{ revision }}" aria-label="Open {{ film.title }} as an MP4">Open the MP4</a></p>
-  {% if film.calculation %}<details><summary>How this example was checked</summary><p>{{ film.calculation }}</p></details>{% endif %}
+{% for group in page.groups %}
+<section class="ideal-curve-group" id="{{ group.id }}" aria-labelledby="{{ group.id }}-title">
+  {% if group.previous_id %}<span id="{{ group.previous_id }}"></span>{% endif %}
+  <h2 id="{{ group.id }}-title">{{ group.title }}</h2>
+  <p>{{ group.description }}</p>
+  {% for film in group.films %}
+  {% assign title = film.title | default: group.title %}
+  {% assign media = '/assets/video/ideal-curves/' | append: film.file | relative_url %}
+  {% assign revision = film.revision | default: 'tangent-vector' | prepend: '?v=' %}
+  <div class="ideal-curve-film"{% if film.id %} id="{{ film.id }}"{% endif %}>
+    {% if film.title %}<h3>{{ film.title }}</h3>{% endif %}
+    {% if film.description %}<p>{{ film.description }}</p>{% endif %}
+    <video controls playsinline preload="none" width="{{ film.width | default: 1280 }}" height="{{ film.height | default: 720 }}" poster="{{ media }}.png{{ revision }}" aria-label="{{ title }}, animated curves">
+      <source src="{{ media }}.mp4{{ revision }}" type="video/mp4">
+    </video>
+    <p class="ideal-curve-file"><a href="{{ media }}.mp4{{ revision }}" aria-label="Open {{ title }} as an MP4">Open the MP4</a></p>
+    {% if film.calculation %}<details><summary>How this example was checked</summary><p>{{ film.calculation }}</p></details>{% endif %}
+  </div>
+  {% endfor %}
 </section>
 {% endfor %}
-{% endfor %}
+
+The case numbers come from the numerical gallery in [our August 2026 preprint](https://arxiv.org/abs/2608.22396). Its abstract uses the earlier name *butterfly* for the 315° turning window. Both turning-window families are called *lemniscates* here.
+
+**AI disclosure.** I worked with ChatGPT on the text and the animations.
