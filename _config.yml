@@ -276,6 +276,10 @@ plugins:
 defaults:
   # Unlisted presentation downloads: reachable by URL, absent from the sitemap.
   - scope:
+      path: "t.pdf"
+    values:
+      sitemap: false
+  - scope:
       path: "v5.pdf"
     values:
       sitemap: false
