@@ -274,7 +274,11 @@ plugins:
 
 # Sitemap settings
 defaults:
-  # Unlisted presentation downloads: reachable by URL, absent from the sitemap.
+  # Unlisted downloads: reachable by URL, absent from the sitemap.
+  - scope:
+      path: "mystic.apk"
+    values:
+      sitemap: false
   - scope:
       path: "t.pdf"
     values:
